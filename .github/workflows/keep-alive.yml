@@ -17,8 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       # Only the Python package: the script drives the Google Chrome that ships with the runner image,
@@ -32,7 +32,7 @@ jobs:
         run: python .github/scripts/keep_alive.py
       - name: Keep the failure screenshot
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: keep-alive-failure
           path: keep-alive-failure.png
